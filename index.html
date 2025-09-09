@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>광주패거리 SNS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단 간판 -->
+  <header class="top-bar">
+    <h1>광주패거리</h1>
+    <button class="prefs-btn" title="닉네임 설정" aria-label="닉네임 설정">⚙️</button>
+  </header>
+
+  <!-- 공지 배너 -->
+  <div class="notice">
+    <div class="ticker" id="ticker">
+      <span>정모공지 9월 19일 금요일 7시 · 장소와 세부사항 추후 업데이트 • </span>
+      <span>정모공지 9월 19일 금요일 7시 · 장소와 세부사항 추후 업데이트 • </span>
+    </div>
+  </div>
+
+  <!-- 스토리: 독까시 맨앞 + 나머지 6명 (가로 스크롤) -->
+  <section class="stories" aria-label="스토리">
+    <div id="storiesRow" class="stories-row"></div>
+  </section>
+
+  <!-- 피드: 7명 전원 큰 이미지 카드 자동 생성 -->
+  <main class="feed" id="feed"></main>
+
+  <!-- 인스타 그라데이션 하단 아이콘 배너 -->
+  <nav class="bottom-nav ig-gradient" aria-label="하단 내비게이션">
+    <button title="홈">🏠</button>
+    <button title="검색">🔍</button>
+    <button class="add-btn" title="추가">➕</button>
+    <button title="좋아요">❤️</button>
+    <button title="프로필">👤</button>
+  </nav>
+
+  <footer class="footer-note">
+    💡 댓글 닉네임은 기본 <strong>“나”</strong> 입니다. 우측 상단 ⚙️에서 변경하세요.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+:root{
+  --w: 430px;
+  --line:#e9e9e9;
+  --fg:#111;
+  --ig-grad: linear-gradient(45deg,#f58529,#fd1d1d,#dd2a7b,#8134af,#515bd4);
+  --rx-size: 30px;
+  --story-size: 86px;
+  --story-gap: 14px;
+  --notice-bg:#0b1220; --notice-fg:#fff;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  max-width:var(--w); margin:0 auto; background:#fff; color:var(--fg);
+  font:14px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* 상단 간판 */
+.top-bar{
+  position:sticky; top:0; z-index:50;
+  background:var(--ig-grad); color:#fff;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 14px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.top-bar h1{margin:0;font-weight:900;letter-spacing:.4px;font-size:clamp(22px,6.5vw,30px);text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.prefs-btn{
+  position:absolute; right:12px; top:calc(10px + env(safe-area-inset-top));
+  border:0; background:rgba(255,255,255,.18); color:#fff; border-radius:10px; padding:6px 8px; font-size:18px; cursor:pointer;
+}
+
+/* 공지 틱커 */
+.notice{
+  position:sticky; top:56px; z-index:45;
+  background:var(--notice-bg); color:var(--notice-fg);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.ticker{
+  display:flex; gap:48px; white-space:nowrap; padding:10px 16px;
+  font-weight:900; font-size:clamp(15px,2.9vw,18px);
+  will-change:transform;
+  animation:marquee 10s linear infinite;
+}
+.ticker:hover{animation-play-state:paused}
+@keyframes marquee{
+  from{transform:translate3d(0,0,0)}
+  to  {transform:translate3d(-50%,0,0)}
+}
+
+/* 스토리: 가로 스크롤 (동일 크기 + 줌) */
+.stories{padding:12px;border-bottom:1px solid var(--line)}
+.stories-row{
+  display:flex; gap:var(--story-gap); overflow-x:auto; overflow-y:hidden;
+  scroll-snap-type:x proximity; padding-bottom:4px;
+}
+.story{flex:0 0 auto; width:calc(var(--story-size) + 6px); text-align:center; scroll-snap-align:center}
+.story .ring{padding:3px;border-radius:50%;background:var(--ig-grad)}
+.story .inner{padding:2px;border-radius:50%;background:#fff}
+.story .frame{width:var(--story-size);height:var(--story-size);border-radius:50%;overflow:hidden}
+.story img{
+  width:var(--story-size);height:var(--story-size);
+  object-fit:cover;object-position:center;
+  transform-origin:center center; animation:zoom 8s ease-in-out infinite;
+}
+.story p{margin:6px 0 0;font-size:12px;font-weight:700}
+@keyframes zoom{0%,100%{transform:scale(1)}18%{transform:scale(1.25)}36%{transform:scale(1)}}
+
+/* 피드(큰 카드) */
+.feed{padding:12px}
+.post{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.02)}
+.post-head{padding:10px}
+.user{display:flex;align-items:center;gap:10px}
+.user img{width:34px;height:34px;border-radius:50%}
+.user .meta span{display:block;color:#888;font-size:12px;margin-top:2px}
+.post-media img{width:100%;height:auto;display:block}
+
+.actions{display:flex;gap:10px;padding:8px 10px 0}
+.icon{background:none;border:0;cursor:pointer;font-size:22px}
+
+.reactions{display:flex;justify-content:space-between;gap:8px;margin:6px 10px 4px}
+.rx{background:none;border:0;cursor:pointer;width:25%;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rx{font-size:var(--rx-size)}
+.rx .n{font-size:12px;color:#2563eb}
+.rx.active{transform:translateY(-1px);filter:drop-shadow(0 2px 6px rgba(0,0,0,.12))}
+
+.watching{margin:6px 10px 8px;color:#555}
+.watching b{font-weight:800}
+
+.likes{margin:4px 10px}
+.caption{margin:4px 10px 6px}
+
+/* 댓글 */
+.comments{padding:0 10px}
+.comment-item{display:flex;gap:8px;margin:6px 0}
+.comment-item img{width:28px;height:28px;border-radius:50%}
+.comment-bubble{background:#f7f7f7;border:1px solid #eee;padding:8px 10px;border-radius:12px}
+.comment-bubble b{margin-right:6px}
+.comment-box{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px;margin-top:8px}
+.comment-box input{flex:1;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.comment-box .send-btn{height:40px;padding:0 14px;border:0;border-radius:10px;background:#0095f6;color:#fff;font-weight:800;cursor:pointer}
+.hidden{display:none}
+
+/* 하단 인스타 그라데이션 아이콘 배너 */
+.bottom-nav{
+  position:sticky; bottom:0; z-index:40;
+  height:64px; display:flex; justify-content:space-around; align-items:center;
+  border-top:1px solid #0000;
+  padding-bottom:env(safe-area-inset-bottom);
+  color:#fff;
+}
+.bottom-nav.ig-gradient{
+  background:var(--ig-grad);
+  box-shadow:0 -10px 30px rgba(0,0,0,.15), inset 0 0 40px rgba(255,255,255,.15);
+}
+.bottom-nav button{background:none;border:0;cursor:pointer;font-size:26px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.bottom-nav .add-btn{font-size:30px}
+
+.footer-note{padding:10px 12px 16px;color:#777;font-size:12px;text-align:center}
